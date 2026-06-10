@@ -1,0 +1,1445 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "title": "linkedin_company_branding_blueprint",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "meta",
+    "offer",
+    "observed_page",
+    "scores",
+    "findings",
+    "activity_review",
+    "strategy",
+    "page_rewrite",
+    "flagship_artifacts",
+    "content_plan"
+  ],
+  "properties": {
+    "meta": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "company_url",
+        "company_slug",
+        "generated_at",
+        "analysis_window_days",
+        "post_count",
+        "icp_provided",
+        "operators"
+      ],
+      "properties": {
+        "company_url": {
+          "type": "string"
+        },
+        "company_slug": {
+          "type": "string"
+        },
+        "generated_at": {
+          "type": "string"
+        },
+        "analysis_window_days": {
+          "type": "number"
+        },
+        "post_count": {
+          "type": "number"
+        },
+        "icp_provided": {
+          "type": "boolean"
+        },
+        "operators": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": [
+              "name",
+              "role"
+            ],
+            "properties": {
+              "name": {
+                "type": "string"
+              },
+              "role": {
+                "type": "string"
+              },
+              "voice_notes": {
+                "type": [
+                  "string",
+                  "null"
+                ]
+              }
+            }
+          }
+        }
+      }
+    },
+    "offer": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "name",
+        "primary_url",
+        "cta_keyword",
+        "description"
+      ],
+      "properties": {
+        "name": {
+          "type": "string"
+        },
+        "primary_url": {
+          "type": "string"
+        },
+        "cta_keyword": {
+          "type": "string"
+        },
+        "description": {
+          "type": "string"
+        }
+      }
+    },
+    "observed_page": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "name"
+      ],
+      "properties": {
+        "name": {
+          "type": "string"
+        },
+        "tagline": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "industry": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "company_size": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "headquarters": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "founded": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "followers": {
+          "type": [
+            "number",
+            "null"
+          ]
+        },
+        "employees_on_linkedin": {
+          "type": [
+            "number",
+            "null"
+          ]
+        },
+        "logo": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "banner_image": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "website_url": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "specialties": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "about_text": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "cta_button": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "observed_mix": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [],
+          "properties": {
+            "educational": {
+              "type": [
+                "number",
+                "null"
+              ]
+            },
+            "humanizing": {
+              "type": [
+                "number",
+                "null"
+              ]
+            },
+            "promotional": {
+              "type": [
+                "number",
+                "null"
+              ]
+            },
+            "other": {
+              "type": [
+                "number",
+                "null"
+              ]
+            }
+          }
+        },
+        "recent_posts": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/recent_post"
+          }
+        }
+      }
+    },
+    "scores": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "authority_score",
+        "dimensions",
+        "summary"
+      ],
+      "properties": {
+        "authority_score": {
+          "type": "number",
+          "minimum": 0,
+          "maximum": 100
+        },
+        "dimensions": {
+          "type": "array",
+          "minItems": 5,
+          "maxItems": 5,
+          "items": {
+            "$ref": "#/$defs/score_dimension"
+          }
+        },
+        "summary": {
+          "type": "string"
+        }
+      }
+    },
+    "findings": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "whats_working",
+        "revenue_leaks",
+        "bottom_line"
+      ],
+      "properties": {
+        "whats_working": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/finding_item"
+          }
+        },
+        "revenue_leaks": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/finding_item"
+          }
+        },
+        "bottom_line": {
+          "type": "string"
+        }
+      }
+    },
+    "activity_review": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "post_classification",
+        "themes",
+        "tone_patterns",
+        "hook_patterns",
+        "proof_patterns",
+        "amplification_observations",
+        "whats_working_summary",
+        "posting_guidance"
+      ],
+      "properties": {
+        "post_classification": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "archetype_distribution",
+            "category_distribution",
+            "cta_distribution"
+          ],
+          "properties": {
+            "archetype_distribution": {
+              "type": "array",
+              "items": {
+                "$ref": "#/$defs/distribution_entry"
+              }
+            },
+            "category_distribution": {
+              "type": "array",
+              "items": {
+                "$ref": "#/$defs/distribution_entry"
+              }
+            },
+            "cta_distribution": {
+              "type": "array",
+              "items": {
+                "$ref": "#/$defs/distribution_entry"
+              }
+            }
+          }
+        },
+        "themes": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/pattern_entry"
+          }
+        },
+        "tone_patterns": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/pattern_entry"
+          }
+        },
+        "hook_patterns": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/pattern_entry"
+          }
+        },
+        "proof_patterns": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/pattern_entry"
+          }
+        },
+        "amplification_observations": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "whats_working_summary": {
+          "type": "string"
+        },
+        "posting_guidance": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        }
+      }
+    },
+    "strategy": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "buyer_persona",
+        "strategic_gap",
+        "strategic_opportunity",
+        "fit_score",
+        "fit_assessment",
+        "campaign_thesis",
+        "audience_angle",
+        "content_pillars",
+        "publishing_notes",
+        "next_steps"
+      ],
+      "properties": {
+        "buyer_persona": {
+          "type": "string"
+        },
+        "strategic_gap": {
+          "type": "string"
+        },
+        "strategic_opportunity": {
+          "type": "string"
+        },
+        "fit_score": {
+          "type": "number",
+          "minimum": 0,
+          "maximum": 100
+        },
+        "fit_assessment": {
+          "type": "string"
+        },
+        "campaign_thesis": {
+          "type": "string"
+        },
+        "audience_angle": {
+          "type": "string"
+        },
+        "content_pillars": {
+          "type": "array",
+          "minItems": 3,
+          "maxItems": 5,
+          "items": {
+            "$ref": "#/$defs/content_pillar"
+          }
+        },
+        "publishing_notes": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "next_steps": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        }
+      }
+    },
+    "page_rewrite": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "taglines",
+        "recommended_style",
+        "recommended_tagline",
+        "recommended_reason",
+        "recommended_about",
+        "page_analysis",
+        "page_rewrite",
+        "voice_style_guide",
+        "improvement_suggestions"
+      ],
+      "properties": {
+        "taglines": {
+          "type": "array",
+          "minItems": 3,
+          "maxItems": 3,
+          "items": {
+            "$ref": "#/$defs/tagline"
+          }
+        },
+        "recommended_style": {
+          "type": "string",
+          "enum": [
+            "A",
+            "B",
+            "C"
+          ]
+        },
+        "recommended_tagline": {
+          "type": "string"
+        },
+        "recommended_reason": {
+          "type": "string"
+        },
+        "recommended_about": {
+          "type": "string"
+        },
+        "page_analysis": {
+          "type": "string"
+        },
+        "page_rewrite": {
+          "type": "string"
+        },
+        "voice_style_guide": {
+          "$ref": "#/$defs/voice_style_guide"
+        },
+        "improvement_suggestions": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        }
+      }
+    },
+    "flagship_artifacts": {
+      "type": "array",
+      "minItems": 4,
+      "maxItems": 4,
+      "items": {
+        "$ref": "#/$defs/flagship_artifact"
+      }
+    },
+    "content_plan": {
+      "type": "array",
+      "minItems": 60,
+      "maxItems": 60,
+      "items": {
+        "$ref": "#/$defs/content_plan_row"
+      }
+    }
+  },
+  "$defs": {
+    "recent_post": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "url",
+        "date",
+        "text"
+      ],
+      "properties": {
+        "url": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "date": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "text": {
+          "type": "string"
+        },
+        "theme": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "category": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "cta_type": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "proof_markers": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        }
+      }
+    },
+    "score_dimension": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "key",
+        "score",
+        "confidence",
+        "evidence",
+        "subscores"
+      ],
+      "properties": {
+        "key": {
+          "type": "string",
+          "enum": [
+            "page_optimization",
+            "content_presence",
+            "amplification_systems",
+            "inbound_infrastructure",
+            "social_proof"
+          ]
+        },
+        "score": {
+          "type": "number",
+          "minimum": 0,
+          "maximum": 10
+        },
+        "confidence": {
+          "type": "number",
+          "minimum": 0,
+          "maximum": 1
+        },
+        "evidence": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "subscores": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/subscore"
+          }
+        }
+      }
+    },
+    "subscore": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "key",
+        "score"
+      ],
+      "properties": {
+        "key": {
+          "type": "string"
+        },
+        "score": {
+          "type": "number",
+          "minimum": 0,
+          "maximum": 10
+        }
+      }
+    },
+    "finding_item": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "tag",
+        "title",
+        "description"
+      ],
+      "properties": {
+        "tag": {
+          "type": "string"
+        },
+        "title": {
+          "type": "string"
+        },
+        "description": {
+          "type": "string"
+        }
+      }
+    },
+    "distribution_entry": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "label",
+        "count",
+        "percentage"
+      ],
+      "properties": {
+        "label": {
+          "type": "string"
+        },
+        "count": {
+          "type": "number"
+        },
+        "percentage": {
+          "type": "number"
+        }
+      }
+    },
+    "pattern_entry": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "label",
+        "evidence_count",
+        "summary"
+      ],
+      "properties": {
+        "label": {
+          "type": "string"
+        },
+        "evidence_count": {
+          "type": "number"
+        },
+        "summary": {
+          "type": "string"
+        }
+      }
+    },
+    "content_pillar": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "name",
+        "definition",
+        "example_topics",
+        "icp_pain",
+        "category_affinity"
+      ],
+      "properties": {
+        "name": {
+          "type": "string"
+        },
+        "definition": {
+          "type": "string"
+        },
+        "example_topics": {
+          "type": "array",
+          "minItems": 3,
+          "items": {
+            "type": "string"
+          }
+        },
+        "icp_pain": {
+          "type": "string"
+        },
+        "category_affinity": {
+          "type": "string",
+          "enum": [
+            "educational",
+            "humanizing",
+            "promotional",
+            "mixed"
+          ]
+        }
+      }
+    },
+    "tagline": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "style",
+        "label",
+        "text"
+      ],
+      "properties": {
+        "style": {
+          "type": "string",
+          "enum": [
+            "outcome",
+            "authority",
+            "hybrid"
+          ]
+        },
+        "label": {
+          "type": "string",
+          "enum": [
+            "A",
+            "B",
+            "C"
+          ]
+        },
+        "text": {
+          "type": "string"
+        }
+      }
+    },
+    "voice_style_guide": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "tone",
+        "structure_habits",
+        "cta_habits",
+        "proof_usage",
+        "avoid",
+        "operator_registers"
+      ],
+      "properties": {
+        "tone": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "structure_habits": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "cta_habits": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "proof_usage": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "avoid": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "operator_registers": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": [
+              "name",
+              "register"
+            ],
+            "properties": {
+              "name": {
+                "type": "string"
+              },
+              "register": {
+                "type": "string"
+              }
+            }
+          }
+        }
+      }
+    },
+    "flagship_artifact": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "phase",
+        "phase_name",
+        "slug",
+        "title",
+        "artifact_type",
+        "file",
+        "summary",
+        "offer_bridge",
+        "drop_day",
+        "cta_keyword"
+      ],
+      "properties": {
+        "phase": {
+          "type": "number",
+          "minimum": 1,
+          "maximum": 4
+        },
+        "phase_name": {
+          "type": "string",
+          "enum": [
+            "reposition",
+            "prove",
+            "productize",
+            "activate"
+          ]
+        },
+        "slug": {
+          "type": "string"
+        },
+        "title": {
+          "type": "string"
+        },
+        "artifact_type": {
+          "type": "string",
+          "enum": [
+            "Guide",
+            "Template",
+            "Checklist",
+            "Calculator",
+            "Audit",
+            "Framework",
+            "Teardown",
+            "Worksheet",
+            "Playbook",
+            "Benchmark",
+            "Swipe File"
+          ]
+        },
+        "file": {
+          "type": "string"
+        },
+        "summary": {
+          "type": "string"
+        },
+        "offer_bridge": {
+          "type": "string"
+        },
+        "drop_day": {
+          "type": "number",
+          "minimum": 1,
+          "maximum": 56
+        },
+        "cta_keyword": {
+          "type": "string"
+        }
+      }
+    },
+    "content_offer": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "mode",
+        "artifact_slug"
+      ],
+      "properties": {
+        "mode": {
+          "type": "string",
+          "enum": [
+            "none",
+            "artifact"
+          ]
+        },
+        "artifact_slug": {
+          "type": [
+            "string",
+            "null"
+          ]
+        }
+      }
+    },
+    "linked_source_ref": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "source_ref",
+        "url",
+        "note"
+      ],
+      "properties": {
+        "source_ref": {
+          "type": "string"
+        },
+        "url": {
+          "type": "string"
+        },
+        "note": {
+          "type": [
+            "string",
+            "null"
+          ]
+        }
+      }
+    },
+    "slide": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "position",
+        "heading",
+        "body",
+        "visual_direction"
+      ],
+      "properties": {
+        "position": {
+          "type": "number",
+          "minimum": 1,
+          "maximum": 8
+        },
+        "heading": {
+          "type": "string"
+        },
+        "body": {
+          "type": "string"
+        },
+        "visual_direction": {
+          "type": "string"
+        }
+      }
+    },
+    "outline_section": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "heading",
+        "summary"
+      ],
+      "properties": {
+        "heading": {
+          "type": "string"
+        },
+        "summary": {
+          "type": "string"
+        }
+      }
+    },
+    "repurposing_plan": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "primary_video_post",
+        "derivative_post_angles",
+        "carousel_extraction_angle"
+      ],
+      "properties": {
+        "primary_video_post": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "derivative_post_angles": {
+          "type": "array",
+          "maxItems": 2,
+          "items": {
+            "type": "string"
+          }
+        },
+        "carousel_extraction_angle": {
+          "type": [
+            "string",
+            "null"
+          ]
+        }
+      }
+    },
+    "asset_brief": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "support_asset_guidance",
+        "carousel_type",
+        "slide_outline",
+        "visual_direction",
+        "source_materials_needed",
+        "poll_question",
+        "poll_options",
+        "follow_up_comment",
+        "article_title",
+        "article_outline",
+        "attached_artifact_slug",
+        "recording_theme",
+        "target_outcome",
+        "featured_people",
+        "interview_questions",
+        "repurposing_plan",
+        "event_title",
+        "event_format",
+        "event_premise",
+        "proposed_timing",
+        "host_and_guests",
+        "promo_plan",
+        "event_outline",
+        "operator",
+        "operator_post_angle",
+        "reshare_timing"
+      ],
+      "properties": {
+        "support_asset_guidance": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "carousel_type": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "slide_outline": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/slide"
+          }
+        },
+        "visual_direction": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "source_materials_needed": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "poll_question": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "poll_options": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "follow_up_comment": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "article_title": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "article_outline": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/outline_section"
+          }
+        },
+        "attached_artifact_slug": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "recording_theme": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "target_outcome": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "featured_people": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "interview_questions": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "repurposing_plan": {
+          "oneOf": [
+            {
+              "$ref": "#/$defs/repurposing_plan"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "event_title": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "event_format": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "event_premise": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "proposed_timing": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "host_and_guests": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "promo_plan": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "event_outline": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "operator": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "operator_post_angle": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "reshare_timing": {
+          "type": [
+            "string",
+            "null"
+          ]
+        }
+      }
+    },
+    "content_plan_row": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "day_number",
+        "week_number",
+        "title",
+        "content_category",
+        "format",
+        "publisher",
+        "archetype",
+        "buyer_awareness_stage",
+        "campaign_phase",
+        "source_mode",
+        "primary_goal",
+        "target_persona",
+        "problem_angle",
+        "quantification_angle",
+        "urgency_angle",
+        "hook",
+        "post_content",
+        "first_sentence",
+        "cta_type",
+        "content_offer",
+        "linked_source_refs",
+        "estimated_output_posts",
+        "asset_brief",
+        "flagship_phase",
+        "wave_role",
+        "proof_required",
+        "review_status",
+        "post_ready",
+        "items_to_verify",
+        "to_fix",
+        "action_items",
+        "finalized_content"
+      ],
+      "properties": {
+        "day_number": {
+          "type": "number",
+          "minimum": 1,
+          "maximum": 60
+        },
+        "week_number": {
+          "type": "number",
+          "minimum": 1,
+          "maximum": 9
+        },
+        "title": {
+          "type": "string"
+        },
+        "content_category": {
+          "type": "string",
+          "enum": [
+            "educational",
+            "humanizing",
+            "promotional",
+            "amplification"
+          ]
+        },
+        "format": {
+          "type": "string",
+          "enum": [
+            "text_post",
+            "carousel",
+            "poll",
+            "newsletter_article",
+            "video",
+            "live_event",
+            "employee_reshare"
+          ]
+        },
+        "publisher": {
+          "type": "string",
+          "enum": [
+            "company_page",
+            "operator"
+          ]
+        },
+        "archetype": {
+          "type": "string",
+          "enum": [
+            "tactical_blueprint",
+            "contrarian_pov",
+            "results_case_study",
+            "diagnostic_framework",
+            "resource_guide",
+            "audience_activation",
+            "founder_story",
+            "feature_announcement",
+            "community_milestone"
+          ]
+        },
+        "buyer_awareness_stage": {
+          "type": "string",
+          "enum": [
+            "problem_unaware",
+            "problem_aware",
+            "problem_quantified",
+            "why_now",
+            "solution_aware",
+            "product_aware"
+          ]
+        },
+        "campaign_phase": {
+          "type": "string",
+          "enum": [
+            "reposition",
+            "prove",
+            "productize",
+            "activate"
+          ]
+        },
+        "source_mode": {
+          "type": "string",
+          "enum": [
+            "original_insight",
+            "proof_case",
+            "offer_education",
+            "third_party_reaction",
+            "third_party_synthesis"
+          ]
+        },
+        "primary_goal": {
+          "type": "string",
+          "enum": [
+            "awareness",
+            "category_education",
+            "authority",
+            "proof",
+            "engagement",
+            "lead_gen",
+            "product_education",
+            "conversion"
+          ]
+        },
+        "target_persona": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "problem_angle": {
+          "type": "string"
+        },
+        "quantification_angle": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "urgency_angle": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "hook": {
+          "type": "string"
+        },
+        "post_content": {
+          "type": "string"
+        },
+        "first_sentence": {
+          "type": "string"
+        },
+        "cta_type": {
+          "type": "string",
+          "enum": [
+            "comment_keyword",
+            "comment_prompt",
+            "dm_me",
+            "visit_link",
+            "follow_for_more",
+            "repost",
+            "soft_reflection"
+          ]
+        },
+        "content_offer": {
+          "$ref": "#/$defs/content_offer"
+        },
+        "linked_source_refs": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/linked_source_ref"
+          }
+        },
+        "estimated_output_posts": {
+          "type": "number",
+          "minimum": 1
+        },
+        "asset_brief": {
+          "$ref": "#/$defs/asset_brief"
+        },
+        "flagship_phase": {
+          "type": [
+            "number",
+            "null"
+          ],
+          "minimum": 1,
+          "maximum": 4
+        },
+        "wave_role": {
+          "type": "string",
+          "enum": [
+            "agitation",
+            "tactical",
+            "contrarian",
+            "drop",
+            "proof",
+            "activation",
+            "recap",
+            "none"
+          ]
+        },
+        "proof_required": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "review_status": {
+          "type": "string",
+          "enum": [
+            "ready",
+            "needs_review",
+            "needs_revision",
+            "scheduled"
+          ]
+        },
+        "post_ready": {
+          "type": "boolean"
+        },
+        "items_to_verify": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "to_fix": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "action_items": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "finalized_content": {
+          "type": "string"
+        }
+      }
+    }
+  }
+}

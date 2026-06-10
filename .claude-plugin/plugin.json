@@ -1,0 +1,21 @@
+{
+  "name": "linkedin-company-branding",
+  "description": "Review a LinkedIn company page with the user's own logged-in browser and build an evidence-backed company branding blueprint: page scores, findings, a full page rewrite, eight generated value artifacts laddering to the company's offer, and a 60-day multi-format content plan (text, carousel, recording briefs) sequenced up the buyer-awareness ladder.",
+  "version": "0.1.0",
+  "author": {
+    "name": "William Flanagan",
+    "email": "wflanagan@audienti.com"
+  },
+  "license": "SEE LICENSE IN LICENSE",
+  "homepage": "https://github.com/audienti/linkedin-company-branding",
+  "repository": "https://github.com/audienti/linkedin-company-branding",
+  "keywords": [
+    "linkedin",
+    "company-branding",
+    "brand-content-plan",
+    "content-plan",
+    "carousel",
+    "buyer-awareness",
+    "b2b-marketing"
+  ]
+}

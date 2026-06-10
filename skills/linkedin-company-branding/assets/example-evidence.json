@@ -1,0 +1,99 @@
+{
+  "collected_at": "2026-06-10T15:30:00-05:00",
+  "analysis_window_days": 90,
+  "company_url": "https://www.linkedin.com/company/pipelinecraft/",
+  "company_slug": "pipelinecraft",
+  "page": {
+    "name": "PipelineCraft",
+    "tagline": "Signal-led outbound for B2B SDR teams. More qualified meetings without the spam tax.",
+    "industry": "Software Development",
+    "company_size": "11-50 employees",
+    "headquarters": "Austin, Texas",
+    "founded": "2023",
+    "followers": 4800,
+    "employees_on_linkedin": 23,
+    "logo": "https://media.licdn.com/dms/image/example-logo.png",
+    "banner_image": "https://media.licdn.com/dms/image/example-banner.png",
+    "website_url": "https://pipelinecraft.example.com",
+    "specialties": "B2B outbound, sales signals, SDR enablement, rep credibility",
+    "about_text": "PipelineCraft gives SDR teams the signals, credibility plans, and AI-assisted workflow to earn meetings from buyers who ignore everyone else. Built by the team behind a 30,000-member revenue community. Teams running it see +38% fit-qualified replies and 2.4x meeting hold rates.",
+    "cta_button": "Visit website",
+    "warnings": []
+  },
+  "posts": [
+    {
+      "urn": "urn:li:activity:7331234567890123456",
+      "url": "https://www.linkedin.com/feed/update/urn:li:activity:7331234567890123456/",
+      "kind": "post",
+      "occurred_at": "2026-06-03T14:05:00Z",
+      "relative_time": "1w",
+      "author_name": "PipelineCraft",
+      "is_repost": false,
+      "text": "Most SDR teams don't have a reply-rate problem. They have a reason problem. We audited 31 outbound motions last quarter: the teams whose first lines named a real signal saw 8-15% fit-qualified replies. The teams sending sequence steps saw 1-3%. Same tools. Same talent. Different standard for why a message gets to exist.",
+      "link_urls": [],
+      "reaction_count": 84,
+      "comment_count": 12,
+      "share_count": 9
+    },
+    {
+      "urn": "urn:li:activity:7330123456789012345",
+      "url": "https://www.linkedin.com/feed/update/urn:li:activity:7330123456789012345/",
+      "kind": "repost",
+      "occurred_at": "2026-05-28T13:10:00Z",
+      "relative_time": "2w",
+      "author_name": "Jane Operator",
+      "is_repost": true,
+      "text": "How we took a founder from 0 to 14 booked calls in 60 days (without ads). Week 1-2: rewrote the profile around one ICP. Week 3-4: published 2 case stories with real numbers. Week 5-8: daily comment strategy on 20 target accounts.",
+      "link_urls": [],
+      "reaction_count": 164,
+      "comment_count": 31,
+      "share_count": 7
+    }
+  ],
+  "amplification": {
+    "execs_checked": ["Jane Operator (CEO) — posts 3x/week on outbound signals, strong engagement", "Sam Builder (CTO) — inactive since 2025"],
+    "employee_reshares_in_feed": 4,
+    "notes": "Page reshares CEO content weekly; no other employee voices visible in the window."
+  },
+  "website": {
+    "url": "https://pipelinecraft.example.com",
+    "markdown_excerpt": "PipelineCraft: Signal-Led Outbound for B2B SDR Teams. For CROs and CMOs building top-of-funnel. More qualified meetings. Without the spam tax. Teams running it see +38% fit-qualified replies and 2.4x meeting hold rates. Built by the team behind a 30,000+ member B2B revenue community.",
+    "links": [
+      {"url": "https://pipelinecraft.example.com/book-a-call/", "label": "Book a pipeline review"},
+      {"url": "https://pipelinecraft.example.com/calculator/", "label": "Meeting math calculator"},
+      {"url": "https://pipelinecraft.example.com/customers/", "label": "Customer stories"}
+    ],
+    "booking_links": [{"url": "https://pipelinecraft.example.com/book-a-call/", "label": "Book a pipeline review"}],
+    "resource_links": [{"url": "https://pipelinecraft.example.com/calculator/", "label": "Meeting math calculator"}],
+    "case_study_links": [{"url": "https://pipelinecraft.example.com/customers/", "label": "Customer stories"}],
+    "proof_snippets": [
+      "+38% fit-qualified replies and 2.4x meeting hold rates",
+      "Built by the team behind a 30,000+ member B2B revenue community"
+    ]
+  },
+  "target_icp": {
+    "description": "CROs and CMOs leading SDR teams that sell complex B2B deals, where buyers ignore generic outbound.",
+    "top_jobs": ["more qualified meetings without more spam", "protect domain and brand trust"],
+    "areas_of_responsibility": ["pipeline number", "SDR team performance"]
+  },
+  "offer": {
+    "name": "20-minute pipeline review",
+    "primary_url": "https://pipelinecraft.example.com/book-a-call/",
+    "cta_keyword": "SIGNAL",
+    "description": "A 20-minute working session on the buyer's real numbers, with the bottleneck named and the fix sequenced."
+  },
+  "operators": [
+    {"name": "Jane Operator", "role": "CEO & Co-founder", "voice_notes": "Direct, numbers-forward, compressed aphorisms; willing to record weekly"},
+    {"name": "Priya Patel", "role": "Head of Customer Success", "voice_notes": "Warm, story-led, strong on customer specifics"}
+  ],
+  "campaign_context": "Q3 push: we're launching the v2 signal engine mid-campaign; promotional rows around weeks 4-6 should hold scheduled slots for it. A live AMA is planned for end of week 4.",
+  "third_party_signals": [],
+  "collection_notes": {
+    "method": "browser (Claude in Chrome) + bundled extractors",
+    "view": "member view (?viewAsMember=true)",
+    "scroll_rounds_posts": 8,
+    "posts_truncated": false,
+    "oldest_post_at": "2026-03-20T09:00:00Z",
+    "manual_fields": []
+  }
+}
