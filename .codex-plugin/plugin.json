@@ -1,7 +1,7 @@
 {
   "name": "linkedin-company-branding",
-  "version": "0.1.0",
-  "description": "Review a LinkedIn company page with the user's own logged-in browser and build an evidence-backed company branding blueprint: page scores, findings, a full page rewrite, eight generated value artifacts laddering to the company's offer, and a 60-day multi-format content plan (text, carousel, recording briefs) sequenced up the buyer-awareness ladder.",
+  "version": "0.2.0",
+  "description": "Audit a LinkedIn company page against an ICP using available Audienti or connected readers. Score the page, analyze page activity and employee amplification, rewrite taglines, About and CTAs, and design three buyer resources. A full company branding kit adds four flagships and a 60-day multi-voice, seven-format plan.",
   "author": {
     "name": "William Flanagan",
     "email": "wflanagan@audienti.com"
@@ -21,8 +21,8 @@
   "skills": "./skills/",
   "interface": {
     "displayName": "LinkedIn Company Branding",
-    "shortDescription": "Turn your company's LinkedIn page into a demand engine with a 60-day multi-format plan.",
-    "longDescription": "Collects your LinkedIn company page, its posts, and your website through your own logged-in browser (no third-party scraping APIs), computes deterministic activity metrics, scores the page against a five-dimension rubric, then generates a complete company branding kit: findings, strategy with content pillars, a full page rewrite (taglines + overview), eight publishable value artifacts laddering to your offer, and a 60-day content plan in three formats — text posts, carousel briefs with slide-by-slide copy, and recording prompts with interview questions and repurposing plans — sequenced up the buyer-awareness ladder from problem-unaware to product-aware.",
+    "shortDescription": "Audit a LinkedIn company page for your buyer and build a branding kit.",
+    "longDescription": "Audit a LinkedIn company page against an ICP using available Audienti or connected readers. Score the page, analyze page activity and employee amplification, rewrite taglines, About and CTAs, and design three buyer resources. A full company branding kit adds four flagships and a 60-day multi-voice, seven-format plan. The URL and ICP are sufficient for an audit.",
     "developerName": "William Flanagan",
     "category": "Marketing",
     "capabilities": [

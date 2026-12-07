@@ -1,5 +1,8 @@
 # Deliverable Kit Format
 
+For an audit deliver evidence.json, metrics.json, blueprint.json and report.md. The full kit adds the assets and calendar listed below. Both reports include the sourced strategic activity review, the complete rewrite and all three buyer-resource concepts from [analysis and copy](analysis-and-copy.md). In report.md lead with the buyer-fit bottom line and proposed copy, then give the scorecard, evidence and priorities. Label unavailable sections. In full mode use [the drafting desk](drafting-desk.md) for research and copy handoff.
+
+
 Everything lands in one output directory:
 `company-review/<slug>-<YYYYMMDD>/`
 

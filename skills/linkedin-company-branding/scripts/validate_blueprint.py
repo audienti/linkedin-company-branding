@@ -125,8 +125,9 @@ def check_offer(offer):
 def check_scores(scores):
     if not isinstance(scores, dict):
         return err("scores: missing or not an object")
-    if not (is_num(scores.get("authority_score")) and 0 <= scores["authority_score"] <= 100):
-        err("scores.authority_score: must be a number 0-100")
+    total = scores.get("authority_score")
+    if "authority_score" not in scores or (total is not None and not (is_num(total) and 0 <= total <= 100)):
+        err("scores.authority_score: use 0-100 or null for incomplete coverage")
     if not filled(scores.get("summary")):
         err("scores.summary: required")
     dims = scores.get("dimensions") or []
@@ -137,6 +138,10 @@ def check_scores(scores):
     weighted = 0.0
     for dim in dims:
         key = dim.get("key")
+        if "score" in dim and dim["score"] is None:
+            if total is not None or dim.get("confidence") != 0 or not dim.get("evidence") or dim.get("subscores") != []:
+                err(f"scores.dimensions[{key}]: an unassessed dimension needs a coverage reason, zero confidence, empty subscores and null composite")
+            continue
         if not (is_num(dim.get("score")) and 0 <= dim["score"] <= 10):
             err(f"scores.dimensions[{key}].score: must be 0-10")
             continue
@@ -148,17 +153,19 @@ def check_scores(scores):
         if not (isinstance(subs, list) and subs):
             err(f"scores.dimensions[{key}].subscores: non-empty list required")
         weighted += dim["score"] * DIMENSION_WEIGHTS[key]
+    if total is None and all(dim.get("score") is not None for dim in dims):
+        err("scores.authority_score: compute the weighted score when all dimensions are assessed")
     expected = weighted * 10
     if is_num(scores.get("authority_score")) and abs(scores["authority_score"] - expected) > 5:
         warn(f"scores.authority_score {scores['authority_score']} differs from weighted composite {expected:.1f} by more than 5")
 
 
-def check_findings(findings):
+def check_findings(findings, allow_empty=False):
     if not isinstance(findings, dict):
         return err("findings: missing or not an object")
     for group, known in (("whats_working", WHATS_WORKING_TAGS), ("revenue_leaks", REVENUE_LEAK_TAGS)):
         items = findings.get(group)
-        if not (isinstance(items, list) and items):
+        if not isinstance(items, list) or (not items and not allow_empty):
             err(f"findings.{group}: non-empty list required")
             continue
         for item in items:
@@ -579,6 +586,47 @@ def check_content_plan(plan, flagships, operators):
         warn(f"content_plan: {not_ready} of 60 rows are needs_review/needs_revision (scheduled rows excluded)")
 
 
+def check_review(bp):
+    """Check the new report sections in explicit audit and full deliveries."""
+    log = bp.get("evidence_log")
+    if not isinstance(log, list) or not log or not all(
+        isinstance(row, dict) and all(filled(row.get(k)) for k in ("source", "method", "coverage")) for row in log
+    ):
+        err("evidence_log: record at least one source, collection method and coverage")
+    magnets = bp.get("lead_magnets")
+    if not isinstance(magnets, list) or len(magnets) != 3 or not all(isinstance(m, dict) for m in magnets):
+        err("lead_magnets: three resource concepts required")
+    else:
+        if {m.get("slot") for m in magnets} != {1, 2, 3}:
+            err("lead_magnets: use each of slots 1, 2 and 3 once")
+        for m in magnets:
+            if not all(filled(m.get(k)) for k in ("content_type", "headline", "subheadline", "description", "promo_post",
+                                                  "featured_slot_recommendation", "estimated_hours", "match_reason")):
+                err("lead_magnets: include the actual resource, pitch, rationale and placement")
+            if m.get("readiness") not in ("proposed", "existing") or not is_num(m.get("match_score")) or not 0 <= m["match_score"] <= 100:
+                err("lead_magnets: invalid readiness or fit score")
+    review = bp.get("strategy_review")
+    if not isinstance(review, dict):
+        return err("strategy_review: commercial activity analysis required")
+    for k in ("messaging_summary", "promotion_pressure", "comment_strategy", "comment_post_alignment", "conversion_timing", "link_strategy"):
+        if not filled(review.get(k)):
+            err(f"strategy_review.{k}: describe the observation or evidence limit")
+    for key, fields in (("value_axes", ("tension", "source_urls")), ("examples", ("source_url", "observation", "buyer_implication"))):
+        rows = review.get(key)
+        if not isinstance(rows, list) or not all(isinstance(row, dict) and all(row.get(f) for f in fields) for row in rows):
+            err(f"strategy_review.{key}: source the analysis")
+    posts = review.get("authored_posts")
+    if not isinstance(posts, list) or not all(isinstance(row, dict) and filled(row.get("url"))
+            and row.get("archetype") in ARCHETYPES and row.get("primary_goal") in PRIMARY_GOALS
+            and row.get("cta") in CTA_TYPES for row in posts):
+        err("strategy_review.authored_posts: identify and classify each authored original")
+    elif len({row["url"] for row in posts}) != len(posts):
+        err("strategy_review.authored_posts: duplicate original post")
+    guidance = review.get("guidance")
+    if not isinstance(guidance, dict) or not all(isinstance(guidance.get(k), list) for k in ("working", "copy", "avoid", "next_experiments")):
+        err("strategy_review.guidance: give copy, avoid and experiment guidance")
+
+
 def main(argv):
     if len(argv) != 1:
         print(__doc__)
@@ -599,10 +647,6 @@ def main(argv):
         print(f"ERROR: blueprint.json is not valid JSON: {exc}")
         return 1
 
-    for key in ("meta", "offer", "observed_page", "scores", "findings", "activity_review", "strategy", "page_rewrite", "flagship_artifacts", "content_plan"):
-        if key not in blueprint:
-            err(f"top-level key missing: {key}")
-
     meta = blueprint.get("meta") or {}
     for key in ("company_url", "company_slug", "generated_at", "analysis_window_days"):
         if not meta.get(key):
@@ -610,14 +654,23 @@ def main(argv):
     if not isinstance(meta.get("operators"), list):
         err("meta.operators: list required (may be empty, but operator rows then need review flags)")
 
-    check_offer(blueprint.get("offer"))
+    mode = meta.get("mode", "full")
+    if mode not in ("audit", "full"):
+        err("meta.mode: expected audit or full")
+    if "mode" in meta:
+        check_review(blueprint)
+    for key in ('meta', 'observed_page', 'scores', 'findings', 'activity_review', 'strategy', 'page_rewrite'):
+        if key not in blueprint:
+            err(f"top-level key missing: {key}")
     check_scores(blueprint.get("scores"))
-    check_findings(blueprint.get("findings"))
+    check_findings(blueprint.get("findings"), allow_empty=mode == "audit")
     check_strategy(blueprint.get("strategy"))
     check_page_rewrite(blueprint.get("page_rewrite"))
-    check_flagships(blueprint.get("flagship_artifacts"), out_dir)
     check_activity_review(blueprint.get("activity_review"))
-    check_content_plan(blueprint.get("content_plan"), blueprint.get("flagship_artifacts"), meta.get("operators"))
+    if mode == "full":
+        check_offer(blueprint.get("offer"))
+        check_flagships(blueprint.get("flagship_artifacts"), out_dir)
+        check_content_plan(blueprint.get("content_plan"), blueprint.get("flagship_artifacts"), meta.get("operators"))
 
     for message in errors:
         print(f"ERROR: {message}")

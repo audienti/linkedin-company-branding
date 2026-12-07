@@ -105,7 +105,7 @@
         const label = rbtn.getAttribute("aria-label") || rbtn.innerText || "";
         const others = label.match(/and ([\d,]+) others?/i);
         if (others) reactions = parseInt(others[1].replace(/,/g, ""), 10) + 1;
-        else reactions = parseCount(label) !== null ? parseCount(label) : (label.trim() ? 1 : null);
+        else reactions = parseCount(label);
       }
     }
     let comments = null;
@@ -121,8 +121,7 @@
 
     const links = [];
     qa("a[href^='http']", node).forEach((a) => {
-      // Strip query strings: tracking params bloat output and can trip
-      // browser-tool data-loss filters when the result is returned.
+      // Keep the link destination without tracking or session parameters.
       let h = a.href.split("#")[0].split("?")[0];
       if (/linkedin\.com\/(in|feed|company|posts|pulse|search|school|reactions|signup|login)/.test(h)) return;
       if (/^https?:\/\/(www\.)?linkedin\.com\/?$/.test(h)) return;
@@ -139,9 +138,9 @@
       is_repost: kind === "repost",
       text,
       link_urls: links.slice(0, 10),
-      reaction_count: reactions || 0,
-      comment_count: comments || 0,
-      share_count: shares || 0,
+      reaction_count: reactions,
+      comment_count: comments,
+      share_count: shares,
     };
 
     const prev = cache[id];
@@ -149,10 +148,10 @@
       cache[id] = item;
       newCount += 1;
     } else {
+      for (const field of ["reaction_count", "comment_count", "share_count"]) {
+        if (item[field] !== null) prev[field] = Math.max(prev[field] ?? 0, item[field]);
+      }
       if ((item.text || "").length > (prev.text || "").length) prev.text = item.text;
-      prev.reaction_count = Math.max(prev.reaction_count, item.reaction_count);
-      prev.comment_count = Math.max(prev.comment_count, item.comment_count);
-      prev.share_count = Math.max(prev.share_count, item.share_count);
       if (!prev.link_urls.length) prev.link_urls = item.link_urls;
       if (prev.kind === "post" && item.kind !== "post") prev.kind = item.kind;
       prev.is_repost = prev.kind === "repost";

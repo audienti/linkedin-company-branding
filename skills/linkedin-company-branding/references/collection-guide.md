@@ -1,22 +1,6 @@
 # LinkedIn Company Page Collection Guide
 
-How to collect company-page and website evidence through the user's own
-logged-in browser. No third-party scraping API (Harvest, Unipile, etc.) is
-used or needed.
-
-## Browser tooling
-
-Use whichever browser automation is connected in this session, in order of
-preference:
-
-1. **Claude in Chrome** (`navigate`, `javascript_tool`, `get_page_text`, `read_page`)
-2. **chrome-devtools MCP** (`new_page`/`navigate_page`, `evaluate_script`, `take_snapshot`)
-3. **Playwright MCP or similar** — anything that can navigate, scroll, and
-   evaluate JavaScript in the page works.
-
-If no browser automation is available, stop and tell the user what to
-connect. Do not fall back to fetching LinkedIn over HTTP — logged-out fetches
-get walled.
+Use [reader routing](reader-routing.md) to choose data sources and normalize the evidence. The sections below are the browser procedure for fields your connected readers did not supply. Use the browser tool available to this agent; its supported operations determine whether the optional DOM extractors can run. Manual section text or an export is also valid evidence.
 
 ### Running the extraction scripts
 
@@ -36,8 +20,7 @@ Each extractor in `scripts/` is a single **arrow function expression** —
   subsequent calls tiny.
 - **Tool results truncate** (~1.5KB in Claude in Chrome). Export collected
   data in chunks (2–4 items per call).
-- **Data-loss filters can block exports.** The extractors strip query strings
-  from captured links; do the same in ad-hoc export expressions.
+- **Record public permalinks.** When a browser restricts a result, respect the restriction and mark the field unavailable.
 - **Promises are awaited** (async IIFE as the final expression works); the
   bare `await` keyword at the top level may not.
 

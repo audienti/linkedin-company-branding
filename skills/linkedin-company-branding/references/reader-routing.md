@@ -1,0 +1,14 @@
+# Collecting a LinkedIn company page
+
+Start with the supplied LinkedIn URL and ICP. Use the least expensive authorized read that can answer the question. In an Audienti workspace inspect `audienti tools list --json`, then `audienti tools describe <tool-id> --json` for availability, input schema, account requirements, price and example. MCP agents can use `exo_list_tools`, `exo_describe_tool` and `exo_call_tool`. Use the advertised arguments and approved budget. A workspace may expose only some routes. Audienti's routed reads may save the result in that workspace.
+
+| Evidence needed | Audienti tool to look for | Check before using the result |
+| --- | --- | --- |
+| Company identity, tagline, About and website | `providers.harvest.linkedin.company.read` or `providers.anyapi.linkedin.company.read` | Match the supplied /company/ URL and the official domain. Read the page as a visitor. |
+| Page-authored posts | `audienti.profile.posts.list`, `providers.harvest.linkedin.company.posts.list` or `providers.anyapi.linkedin.company.posts.list` | Verify the author is the company. Record employee originals, replies and reshares in the separate amplification sample. |
+| A particular post or its received comments | `audienti.post.read`, `audienti.post.comments.list` | Use the post permalink. Totals and the subset of comments actually read have different denominators. |
+| Proof, booking or resource behind a link | `audienti.web.page.read` | Follow the exact destination. Record the claim and what a visitor can actually do there. |
+
+An agent can combine its own connected Unipile account, Treg, Composio, another profile or activity reader, an authorized browser, or a user-supplied export. With a direct Treg connection, use `catalog_search` for the exact personal or company read, then `catalog_get` to inspect its inputs, price and coverage. Inspect each tool's advertised operations. Use a second route to fill a specific gap, such as Featured placement or banner wording missing from an API. The browser instructions and DOM helpers in [the collection guide](collection-guide.md) apply only to that route. Stop at a checkpoint on that session.
+
+Normalize all routes into the bundled example evidence shape. For each source log the tool or file, canonical URL, section, collection time, date range, pagination limits and unavailable fields. Join overlapping results by post URN or canonical permalink and comments by comment ID or permalink. Preserve distinct posts with repeated text for duplicate-copy analysis. Use event time for cadence. Keep absent counts unknown, separate verified empty fields from inaccessible ones, and identify estimates from relative dates. If the target identity or any of its copy cannot be verified, return an access note identifying the smallest useful excerpt. If some copy is visible, deliver the review it supports.

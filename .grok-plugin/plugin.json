@@ -1,0 +1,9 @@
+{
+  "name": "linkedin-company-branding",
+  "author": {
+    "name": "Audienti"
+  },
+  "repository": "https://github.com/audienti/linkedin-company-branding",
+  "version": "0.2.0",
+  "description": "Audit a LinkedIn company page against an ICP using available Audienti or connected readers. Score the page, analyze page activity and employee amplification, rewrite taglines, About and CTAs, and design three buyer resources. A full company branding kit adds four flagships and a 60-day multi-voice, seven-format plan."
+}

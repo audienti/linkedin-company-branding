@@ -5,15 +5,12 @@
   "additionalProperties": false,
   "required": [
     "meta",
-    "offer",
     "observed_page",
     "scores",
     "findings",
     "activity_review",
     "strategy",
-    "page_rewrite",
-    "flagship_artifacts",
-    "content_plan"
+    "page_rewrite"
   ],
   "properties": {
     "meta": {
@@ -71,6 +68,12 @@
               }
             }
           }
+        },
+        "mode": {
+          "enum": [
+            "audit",
+            "full"
+          ]
         }
       }
     },
@@ -235,7 +238,10 @@
       ],
       "properties": {
         "authority_score": {
-          "type": "number",
+          "type": [
+            "number",
+            "null"
+          ],
           "minimum": 0,
           "maximum": 100
         },
@@ -495,6 +501,236 @@
       "items": {
         "$ref": "#/$defs/content_plan_row"
       }
+    },
+    "strategy_review": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "messaging_summary",
+        "value_axes",
+        "authored_posts",
+        "promotion_pressure",
+        "comment_strategy",
+        "comment_post_alignment",
+        "conversion_timing",
+        "link_strategy",
+        "examples",
+        "guidance"
+      ],
+      "properties": {
+        "messaging_summary": {
+          "type": "string",
+          "minLength": 1
+        },
+        "value_axes": {
+          "type": "array",
+          "minItems": 0,
+          "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": [
+              "tension",
+              "source_urls"
+            ],
+            "properties": {
+              "tension": {
+                "type": "string",
+                "minLength": 1
+              },
+              "source_urls": {
+                "type": "array",
+                "minItems": 1,
+                "items": {
+                  "type": "string",
+                  "minLength": 1
+                }
+              }
+            }
+          }
+        },
+        "authored_posts": {
+          "type": "array",
+          "minItems": 0,
+          "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": [
+              "url",
+              "archetype",
+              "primary_goal",
+              "cta"
+            ],
+            "properties": {
+              "url": {
+                "type": "string",
+                "minLength": 1
+              },
+              "archetype": {
+                "enum": [
+                  "tactical_blueprint",
+                  "contrarian_pov",
+                  "results_case_study",
+                  "diagnostic_framework",
+                  "resource_guide",
+                  "audience_activation",
+                  "founder_story",
+                  "feature_announcement",
+                  "community_milestone"
+                ]
+              },
+              "primary_goal": {
+                "enum": [
+                  "awareness",
+                  "category_education",
+                  "authority",
+                  "proof",
+                  "engagement",
+                  "lead_gen",
+                  "product_education",
+                  "conversion"
+                ]
+              },
+              "cta": {
+                "enum": [
+                  "comment_keyword",
+                  "comment_prompt",
+                  "dm_me",
+                  "visit_link",
+                  "follow_for_more",
+                  "repost",
+                  "soft_reflection"
+                ]
+              }
+            }
+          }
+        },
+        "promotion_pressure": {
+          "type": "string",
+          "minLength": 1
+        },
+        "comment_strategy": {
+          "type": "string",
+          "minLength": 1
+        },
+        "comment_post_alignment": {
+          "type": "string",
+          "minLength": 1
+        },
+        "conversion_timing": {
+          "type": "string",
+          "minLength": 1
+        },
+        "link_strategy": {
+          "type": "string",
+          "minLength": 1
+        },
+        "examples": {
+          "type": "array",
+          "minItems": 0,
+          "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": [
+              "source_url",
+              "observation",
+              "buyer_implication"
+            ],
+            "properties": {
+              "source_url": {
+                "type": "string",
+                "minLength": 1
+              },
+              "observation": {
+                "type": "string",
+                "minLength": 1
+              },
+              "buyer_implication": {
+                "type": "string",
+                "minLength": 1
+              }
+            }
+          }
+        },
+        "guidance": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "working",
+            "copy",
+            "avoid",
+            "next_experiments"
+          ],
+          "properties": {
+            "working": {
+              "type": "array",
+              "minItems": 0,
+              "items": {
+                "type": "string",
+                "minLength": 1
+              }
+            },
+            "copy": {
+              "type": "array",
+              "minItems": 0,
+              "items": {
+                "type": "string",
+                "minLength": 1
+              }
+            },
+            "avoid": {
+              "type": "array",
+              "minItems": 0,
+              "items": {
+                "type": "string",
+                "minLength": 1
+              }
+            },
+            "next_experiments": {
+              "type": "array",
+              "minItems": 0,
+              "items": {
+                "type": "string",
+                "minLength": 1
+              }
+            }
+          }
+        }
+      }
+    },
+    "lead_magnets": {
+      "type": "array",
+      "minItems": 3,
+      "items": {
+        "$ref": "#/$defs/lead_magnet"
+      },
+      "maxItems": 3
+    },
+    "evidence_log": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "source",
+          "method",
+          "coverage"
+        ],
+        "properties": {
+          "source": {
+            "type": "string",
+            "minLength": 1
+          },
+          "method": {
+            "type": "string",
+            "minLength": 1
+          },
+          "coverage": {
+            "type": "string",
+            "minLength": 1
+          }
+        }
+      }
     }
   },
   "$defs": {
@@ -570,7 +806,10 @@
           ]
         },
         "score": {
-          "type": "number",
+          "type": [
+            "number",
+            "null"
+          ],
           "minimum": 0,
           "maximum": 10
         },
@@ -1440,6 +1679,121 @@
           "type": "string"
         }
       }
+    },
+    "lead_magnet": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "slot",
+        "content_type",
+        "headline",
+        "subheadline",
+        "match_score",
+        "estimated_hours",
+        "description",
+        "promo_post",
+        "featured_slot_recommendation",
+        "match_reason",
+        "readiness"
+      ],
+      "properties": {
+        "slot": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 3
+        },
+        "content_type": {
+          "type": "string",
+          "enum": [
+            "Template",
+            "PDF",
+            "Tool",
+            "Checklist",
+            "Guide",
+            "Calculator",
+            "Swipe File",
+            "Audit",
+            "Framework",
+            "Workshop"
+          ]
+        },
+        "headline": {
+          "type": "string"
+        },
+        "subheadline": {
+          "type": "string"
+        },
+        "match_score": {
+          "type": "number",
+          "minimum": 0,
+          "maximum": 100
+        },
+        "estimated_hours": {
+          "type": "string"
+        },
+        "description": {
+          "type": "string"
+        },
+        "promo_post": {
+          "type": "string"
+        },
+        "featured_slot_recommendation": {
+          "type": "string"
+        },
+        "match_reason": {
+          "type": "string",
+          "minLength": 1
+        },
+        "readiness": {
+          "enum": [
+            "existing",
+            "proposed"
+          ]
+        }
+      }
     }
-  }
+  },
+  "allOf": [
+    {
+      "if": {
+        "properties": {
+          "meta": {
+            "required": [
+              "mode"
+            ]
+          }
+        }
+      },
+      "then": {
+        "required": [
+          "lead_magnets",
+          "strategy_review",
+          "evidence_log"
+        ]
+      }
+    },
+    {
+      "if": {
+        "properties": {
+          "meta": {
+            "required": [
+              "mode"
+            ],
+            "properties": {
+              "mode": {
+                "const": "audit"
+              }
+            }
+          }
+        }
+      },
+      "else": {
+        "required": [
+          "offer",
+          "flagship_artifacts",
+          "content_plan"
+        ]
+      }
+    }
+  ]
 }

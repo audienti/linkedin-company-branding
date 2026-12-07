@@ -1,29 +1,14 @@
 ---
 name: linkedin-company-branding
-description: >
-  Review a LinkedIn company page through the user's own logged-in browser and build
-  an evidence-backed company branding blueprint that establishes the company as a
-  practitioner-authority: a best-practices page audit, findings, strategy with
-  concrete content pillars, a full page rewrite (taglines + overview), four phase
-  flagship artifacts laddering to the company's offer, and a 60-day multi-voice,
-  multi-format content plan (text, carousels, polls, newsletters, video briefs, live
-  events, employee reshares) running LinkedIn's 3-2-1 content mix up the
-  buyer-awareness ladder. Use when the user says "review our company page", "company
-  page audit", "LinkedIn company branding", "brand content plan", "company content
-  plan", "60-day brand plan", or asks to analyze a LinkedIn company page and plan its
-  content. Read-only toward LinkedIn: never posts, edits, follows, or messages.
+description: Audit a LinkedIn company page against an ICP using available Audienti or connected readers. Score the page, analyze page activity and employee amplification, rewrite taglines, About and CTAs, and design three buyer resources. A full company branding kit adds four flagships and a 60-day multi-voice, seven-format plan.
 ---
 
 # LinkedIn Company Branding Blueprint
 
-Turn a LinkedIn company page plus its website into a complete company
-branding kit. All collection happens through the user's own logged-in browser
-session — no Harvest, Unipile, or any third-party scraping API. The corporate
-sibling of `linkedin-personal-branding`, built on a different spine: the
-company page is audited against **LinkedIn Pages best practices**, and the
-plan runs the **3-2-1 content mix**, **multi-voice publishing** (page +
-named operators), **seven native formats**, and **four phase flagships** —
-because a company motion is an orchestrated program, not one person's feed.
+Review a company page from the perspective of the buyer the user wants to reach.
+
+- **Audit or rewrite request:** use the LinkedIn URL and ICP. Deliver the complete diagnostic, activity analysis, recommendations, three copy directions, finished rewrite and three buyer-resource concepts. Write evidence.json, metrics.json, blueprint.json and report.md. Set meta.mode to "audit".
+- **Full branding kit or content-plan request:** build the same review, then execute the artifact and calendar steps below. Set meta.mode to "full". The established company 3-2-1 mix, practitioner voices, seven formats and four flagships govern the campaign.
 
 ## Core invariants
 
@@ -47,9 +32,8 @@ because a company motion is an orchestrated program, not one person's feed.
    product_aware); early rows never pitch.
 7. **Multi-voice is structural.** Every row names its publisher. Bold-opinion
    and amplification rows route to named operators; the page carries proof,
-   resources, and announcements. People outrank pages in the feed — the plan
-   is built around that fact.
-8. **Exact deliverable counts.** 3 tagline variants, 4 flagship artifacts
+   resources, and announcements. Use individual voices where firsthand experience substantiates a claim.
+8. **Full-kit deliverable counts.** 3 tagline variants, 4 flagship artifacts
    (generated as real files), 60 rows with format-correct briefs.
    `validate_blueprint.py` must pass before close-out.
 9. **All killer, no filler — practitioner positioning is the goal.** Every
@@ -61,43 +45,13 @@ because a company motion is an orchestrated program, not one person's feed.
 11. **Files are the deliverable.** Write progressively; a crash should leave
     usable partial output.
 
-## Requirements
+## Inputs and output
 
-- A browser automation tool connected to the user's real browser with a
-  logged-in LinkedIn session (Claude in Chrome, chrome-devtools MCP,
-  Playwright MCP, or equivalent). If none is available, stop and say what to
-  connect.
-- `python3` for `scripts/compute_metrics.py` and `scripts/validate_blueprint.py`.
+Use a LinkedIn company page URL and the target ICP, supplied as a description or a brief the agent can read. Use its roles, company context, responsibilities and jobs. A website, offer record and browser login are optional. Infer a visible offer only from owned evidence. If none is clear, diagnose the gap. For a full kit, record the current offer, campaign context, third-party signals, and any named operators with their actual role and voice. Keep unassigned operator posts marked for review. If a full-kit offer cannot be established, deliver the complete audit now and identify the missing campaign decision.
 
-## Outcome
-
-One directory, `company-review/<slug>-<YYYYMMDD>/`, containing
-`evidence.json`, `metrics.json`, `blueprint.json`, `report.md`,
-`content-plan.md`, `artifacts/phase-1-<slug>.md` … `phase-4-<slug>.md`, and
-`rows/day-01.md` … `day-60.md` — per `references/report-format.md`.
+Use Python 3 for the bundled metrics and validation scripts. Start with a 90-day activity window unless the caller supplies another. Use [reader routing](references/reader-routing.md) for Audienti, other connected readers and exports. Keep artifacts in the caller's output directory following [the report format](references/report-format.md).
 
 ## Workflow
-
-### Step 0: Inputs
-
-Establish, asking only for what's missing (one question, all parts at once):
-
-- **Company page**: a LinkedIn company URL or slug.
-- **The offer** (required): what the company moves buyers toward — demo,
-  assessment, pilot, call. Capture `name`, `primary_url`, `cta_keyword`,
-  one-line description. Propose from the website and confirm.
-- **Target ICP** (required): who the company sells to. Propose from the
-  website's own language and confirm.
-- **Named operators** (required for full output): 1–3 founders/execs/SMEs
-  who will publish bold-opinion rows, appear in videos, and run the weekly
-  employee-reshare slot — name, role, and a line on their voice. If the user
-  provides none, those rows are written role-generic and flagged
-  `needs_review` ("assign an operator").
-- **Campaign context** (optional): launches, events, themes for this cycle —
-  promotional and live_event rows carry them, as `scheduled` slots when the
-  detail isn't known yet.
-- **Third-party signals** (optional): links/notes the plan may react to.
-- **Analysis window**: default 90 days.
 
 ### Step 1: Workspace and resume check
 
@@ -107,16 +61,7 @@ than a day old, offer to reuse it and skip to Step 3.
 
 ### Step 2: Collect evidence
 
-Follow `references/collection-guide.md` exactly: verify session → company
-page top card (`extract_company.js`, member view — `?viewAsMember=true` if
-the user admins the page) → About tab (same script) → posts feed
-(`extract_activity.js`; reposts of employee content are amplification
-evidence, keep them) → optional exec skim → website (homepage + offer page +
-case studies + resources) → assemble `evidence.json` per
-`assets/example-evidence.json` with honest `collection_notes`.
-
-Sanity-check before moving on; fall back to manual page reading on DOM
-drift — never proceed on silently bad data.
+Follow [reader routing](references/reader-routing.md). Inspect the actual target, recent activity and relevant linked destinations. Use [the collection guide](references/collection-guide.md) for field mapping and browser extraction where appropriate. Write evidence.json in the format of assets/example-evidence.json. Record each source, identity, time window and coverage. Spot-check author, permalink, text and counts on two or three items when available.
 
 ### Step 3: Compute metrics
 
@@ -127,7 +72,12 @@ python3 <skill-dir>/scripts/compute_metrics.py <output-dir>
 These numbers are now facts. Zero posts in the window is reported honestly
 and the plan becomes the page's restart plan.
 
+Read metrics.json alongside collection_notes. Counts measure the retrieved sample. If a route hides activity or engagement, report that limitation and withhold the affected comparison. Distinguish a verified inactive feed from missing access.
+
 ### Step 4: Review synthesis (report.md, part 1)
+
+Use [analysis and copy](references/analysis-and-copy.md) for the full V10 review, including commercial messaging, comment alignment, conversion timing, link strategy, concrete experiments and source attribution. Populate the strategy_review, lead_magnets and evidence_log fields of blueprint.json. These carry the analysis in both delivery modes.
+
 
 Read `references/scoring-rubric.md` and `references/post-taxonomy.md` first.
 Then write:
@@ -157,7 +107,9 @@ voice, real proof only); page analysis; banner/CTA-button/completeness
 notes; the voice & style guide (page register AND each operator's register);
 improvement checklist.
 
-### Step 6: Design and GENERATE the 4 phase flagships
+Before planning a campaign, deliver the three resource concepts and prioritize the actual edits. For each high-priority change show the current wording or visible element, its effect on the ICP, the replacement and the source. In audit mode skip the artifact and calendar steps, assemble blueprint.json and report.md, then run the same validator. In full mode continue below. Use [the drafting desk](references/drafting-desk.md) for row research and finished copy.
+
+### Step 6 (full kit): Design and GENERATE the 4 phase flagships
 
 Per `references/artifact-system.md`. One flagship per phase — reposition
 (worldview standard) → prove (calculator/benchmark, bridging to the offer) →
@@ -168,7 +120,7 @@ complete checks, worked examples, substantial enough to anchor a fortnight.
 Field-pattern claims get `proof_required` flags unless the evidence contains
 the numbers.
 
-### Step 7: 60-day content plan
+### Step 7 (full kit): 60-day content plan
 
 Follow `references/post-system.md` (the weekly grid: 3-2-1-1 categories ×
 formats × publishers, the awareness ladder, fortnight waves, CTA discipline)
@@ -197,42 +149,20 @@ customers, or reception claims. Event-dependent promotional rows use
 
 ### Step 8: Assemble and validate blueprint.json
 
-Write `blueprint.json` covering every section of
-`assets/blueprint-schema.json`, then:
+Use the matching mode in [the blueprint schema](assets/blueprint-schema.json). Both modes include the observed surface, dimension scores and confidence, findings, activity review, commercial strategy, rewrite, three buyer resources and the evidence log. A full kit adds the verified offer, generated assets and 60-day plan.
 
-```
+```sh
 python3 <skill-dir>/scripts/validate_blueprint.py <output-dir>
 ```
 
-Fix every ERROR and re-run until exit 0. Review warnings deliberately; the
-text-style warnings are house rules — fix them.
+Correct validation errors. Verify quotations, ready-to-paste copy, source links and proposed edits against the collected material. Review any warnings about the calendar before marking a full kit ready.
 
-### Step 9: Close-out
+### Step 9: Deliver the review
 
-Tell the user, briefly: the page score with the bottom line · top 3 revenue
-leaks · the recommended tagline · the 4 flagships and the offer they ladder
-to · the weekly mix and format spread · which rows await named operators or
-event details (`scheduled` / `needs_review`) · where everything lives · what
-was deliberately NOT done (no posting, no page edits) · the flagship hosting
-decision needed before day 9.
+Lead with the buyer's first obstacle, the recommended replacement and its supporting evidence. Give the score or coverage limit, the other prioritized changes, and links to the report and structured results. For a full kit, include the generated assets and calendar and identify any rows awaiting proof, access or owner decisions. When the agent has no writable workspace, return the report and structured results directly to the caller and identify any script verification it could not run.
 
-## Safety boundaries
+## Access and recovery
 
-- Use only the user's own logged-in session, viewing only what it can
-  already view. No credential handling, no access workarounds.
-- Read-only on LinkedIn — navigation and scrolling only.
-- Human pacing; respect scroll caps; stop on any checkpoint interstitial.
-- Collected data stays in the local output directory.
+Use available, authorized reads and the caller's permitted budget. Keep LinkedIn collection read-only. Use browser extractors only on a session the user can already access. Respect checkpoints. If a connector cannot return a section, try an available reader with that coverage or use supplied material. Mark the source and gap. Distinguish author activity from received engagement. Return a coverage note if no target evidence can be verified.
 
-## Failure handling
-
-- **No browser tool**: stop after Step 0; offer to proceed from user-supplied
-  page export/screenshots with `collection_notes.method: "manual"`.
-- **Extractors return junk**: DOM drift — extract manually from page text,
-  note it, continue.
-- **Admin view trap**: force member view with `?viewAsMember=true`.
-- **No named operators**: operator rows ship role-generic with
-  `needs_review` flags; say so at close-out.
-- **Zero page activity**: proceed honestly; the plan is the restart plan.
-- **Mid-run interruption**: everything written so far is valid; rerunning
-  resumes from the evidence reuse check in Step 1.
+Resume from saved evidence after confirming the target, ICP, time window and collection date. In audit mode close with the score or coverage limit, the highest-impact edit, recommended copy, and the report path. In full mode also link the generated assets and calendar, with unresolved proof and owner assignments identified.

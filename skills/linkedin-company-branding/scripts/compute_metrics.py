@@ -4,7 +4,7 @@
 Port of Audienti v10's LinkedinStrategyReviews::ActivityNormalizer and
 MetricsBuilder, applied to company pages: evidence.posts is the page's feed
 (posts and reshares); evidence.comments is normally empty for pages and all
-comment-stream metrics simply read zero. Stdlib only.
+an unavailable comment stream must be labeled in the report. Stdlib only.
 
 Usage:
     python3 compute_metrics.py <output-dir | evidence.json> [--window DAYS]
@@ -14,14 +14,14 @@ The numbers in metrics.json are deterministic facts: the review must use them
 as-is and never contradict them.
 """
 
+import argparse
 import json
-import math
 import re
 import sys
 from collections import Counter
 from datetime import datetime, timedelta, timezone
 from pathlib import Path
-from urllib.parse import urlparse
+from urllib.parse import parse_qs, unquote, urlparse
 
 WEEKDAYS = ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday", "Sunday"]
 NUMBER_BACKED_RE = re.compile(r"\b\d+(?:[.,]\d+)?(?:%|x)?\b")
@@ -50,11 +50,38 @@ def domain_of(url):
     return host[4:] if host.startswith("www.") else (host or None)
 
 
-def to_int(value):
-    try:
-        return int(value or 0)
-    except (TypeError, ValueError):
-        return 0
+def observed_count(value):
+    """Accept an observed nonnegative integer, including an explicit zero."""
+    if isinstance(value, bool) or not re.fullmatch(r"[0-9]+", str(value)):
+        return None
+    return int(value)
+
+
+def activity_key(raw, kind, url, timestamp):
+    """The same post can have several URLs; a parent post can have many comments."""
+    parsed = urlparse(url)
+    path = unquote(parsed.path).rstrip("/")
+    host = domain_of(url)
+    if not host or not (host == "linkedin.com" or host.endswith(".linkedin.com")):
+        return kind, url
+    if kind == "comment":
+        query = parse_qs(parsed.query)
+        comment_id = raw.get("comment_id") or next(iter(query.get("commentUrn", [])), None)
+        if comment_id or "urn:li:comment:" in path:
+            return kind, comment_id or path
+        # Some readers expose only a parent permalink. Never merge sibling replies by that URL alone.
+        return kind, path, timestamp, squish(raw.get("text")), raw.get("author_name")
+    urn = re.search(r"(?:urn:li:(?:activity|share|ugcPost):|[-_]activity-)([0-9]+)", path)
+    return kind, urn.group(1) if urn else path
+
+
+def measured(rows, field):
+    return [row[field] for row in rows if row[field] is not None]
+
+
+def observed_total(rows, field):
+    values = measured(rows, field)
+    return sum(values) if values else None
 
 
 def rnd(value):
@@ -74,16 +101,17 @@ def normalize_activity(evidence, window_days, collected_at):
     """Merge posts + comments into one normalized stream, newest first."""
     site_domain = domain_of(evidence.get("website", {}).get("url") or "") or None
     window_start = collected_at - timedelta(days=window_days)
-    items, dropped, out_of_window = [], 0, 0
+    items_by_key = {}
+    dropped = out_of_window = overlaps = 0
 
     def add(raw, activity_type):
-        nonlocal dropped, out_of_window
+        nonlocal dropped, out_of_window, overlaps
         url = str(raw.get("url") or "").strip()
         occurred_at = parse_ts(raw.get("occurred_at"))
         if not url or occurred_at is None:
             dropped += 1
             return
-        if occurred_at < window_start or occurred_at > collected_at + timedelta(days=1):
+        if occurred_at < window_start or occurred_at > collected_at:
             out_of_window += 1
             return
         text = str(raw.get("text") or "")
@@ -96,22 +124,35 @@ def normalize_activity(evidence, window_days, collected_at):
                 if d and d != "linkedin.com" and not d.endswith(".linkedin.com")
             }
         )
-        items.append(
-            {
-                "activity_type": activity_type,
-                "url": url,
-                "occurred_at": occurred_at,
-                "text": text,
-                "link_domains": link_domains,
-                "self_link": bool(site_domain) and any(d == site_domain or d.endswith("." + site_domain) for d in link_domains),
-                "is_repost": raw.get("is_repost") is True,
-                "comment_count": to_int(raw.get("comment_count")),
-                "reaction_count": to_int(raw.get("reaction_count")),
-                "like_count": to_int(raw.get("like_count")),
-                "share_count": to_int(raw.get("share_count")),
-                "author_name": raw.get("author_name"),
-            }
-        )
+        item = {
+            "activity_type": activity_type,
+            "url": url,
+            "occurred_at": occurred_at.astimezone(timezone.utc),
+            "text": text,
+            "link_domains": link_domains,
+            "self_link": bool(site_domain) and any(d == site_domain or d.endswith("." + site_domain) for d in link_domains),
+            "is_repost": raw.get("is_repost") is True,
+            "comment_count": observed_count(raw.get("comment_count")),
+            "reaction_count": observed_count(raw.get("reaction_count")),
+            "like_count": observed_count(raw.get("like_count")),
+            "share_count": observed_count(raw.get("share_count")),
+            "author_name": raw.get("author_name"),
+        }
+
+        key = activity_key(raw, activity_type, url, occurred_at)
+        if key in items_by_key:
+            overlaps += 1
+            existing = items_by_key[key]
+            for field in ("comment_count", "reaction_count", "like_count", "share_count"):
+                if existing[field] is None:
+                    existing[field] = item[field]
+            if len(item["text"]) > len(existing["text"]):
+                existing["text"] = item["text"]
+            existing["link_domains"] = sorted(set(existing["link_domains"]) | set(item["link_domains"]))
+            existing["self_link"] |= item["self_link"]
+            existing["is_repost"] |= item["is_repost"]
+        else:
+            items_by_key[key] = item
 
     for raw in evidence.get("posts") or []:
         if raw.get("kind") in ("other", "reaction", "comment_activity"):
@@ -121,8 +162,9 @@ def normalize_activity(evidence, window_days, collected_at):
     for raw in evidence.get("comments") or []:
         add(raw, "comment")
 
+    items = list(items_by_key.values())
     items.sort(key=lambda r: r["occurred_at"], reverse=True)
-    return items, {"dropped_invalid": dropped, "out_of_window": out_of_window}
+    return items, {"dropped_invalid": dropped, "out_of_window": out_of_window, "overlapping_reads": overlaps}
 
 
 def question_led(text):
@@ -156,8 +198,8 @@ class Metrics:
             "post_count": len(self.posts),
             "comment_count": len(self.comments),
             "active_days_count": len({r["occurred_at"].date() for r in self.activity}),
-            "post_received_comment_count": sum(r["comment_count"] for r in self.posts),
-            "post_received_reaction_count": sum(r["reaction_count"] for r in self.posts),
+            "post_received_comment_count": observed_total(self.posts, "comment_count"),
+            "post_received_reaction_count": observed_total(self.posts, "reaction_count"),
         }
 
     def weekly_rate(self, count):
@@ -180,13 +222,13 @@ class Metrics:
         ]
 
     def schedule(self):
-        # Local time: URN timestamps are UTC; readers think in their own clock.
         return {
+            "timezone": "UTC",
             "weekday_distribution": self.bucket_counts(
-                lambda r: WEEKDAYS[r["occurred_at"].astimezone().weekday()]
+                lambda r: WEEKDAYS[r["occurred_at"].weekday()]
             ),
             "hour_distribution": self.bucket_counts(
-                lambda r: r["occurred_at"].astimezone().strftime("%H:00")
+                lambda r: r["occurred_at"].strftime("%H:00")
             ),
         }
 
@@ -231,7 +273,8 @@ class Metrics:
         }
 
     def average_for(self, rows, field):
-        return rnd(sum(r[field] for r in rows) / len(rows)) if rows else 0.0
+        values = measured(rows, field)
+        return rnd(sum(values) / len(values)) if values else None
 
     def compact_post(self, row, field):
         return {
@@ -246,8 +289,8 @@ class Metrics:
 
     def ranked_posts(self, field, limit=3):
         ranked = sorted(
-            (r for r in self.posts if r[field] > 0),
-            key=lambda r: (-r[field], -r["reaction_count"], -r["occurred_at"].timestamp()),
+            (r for r in self.posts if r[field] is not None and r[field] > 0),
+            key=lambda r: (-r[field], -(r["reaction_count"] or 0), -r["occurred_at"].timestamp()),
         )
         return [self.compact_post(r, field) for r in ranked[:limit]]
 
@@ -255,7 +298,7 @@ class Metrics:
         matching = [r for r in self.posts if matcher(r["text"])]
         baseline = [r for r in self.posts if not matcher(r["text"])]
         top = max(
-            matching,
+            (r for r in matching if r["reaction_count"] is not None and r["comment_count"] is not None),
             key=lambda r: (r["comment_count"] + r["reaction_count"], r["occurred_at"].timestamp()),
             default=None,
         )
@@ -274,8 +317,13 @@ class Metrics:
 
     def engagement(self):
         return {
-            "total_post_comment_count": sum(r["comment_count"] for r in self.posts),
-            "total_post_reaction_count": sum(r["reaction_count"] for r in self.posts),
+            "counter_coverage": {
+                "sampled_posts": len(self.posts),
+                "posts_with_comments_reported": len(measured(self.posts, "comment_count")),
+                "posts_with_reactions_reported": len(measured(self.posts, "reaction_count")),
+            },
+            "total_post_comment_count": observed_total(self.posts, "comment_count"),
+            "total_post_reaction_count": observed_total(self.posts, "reaction_count"),
             "average_comments_per_post": self.average_for(self.posts, "comment_count"),
             "average_reactions_per_post": self.average_for(self.posts, "reaction_count"),
             "top_posts_by_comments": self.ranked_posts("comment_count"),
@@ -286,23 +334,20 @@ class Metrics:
 
 
 def main(argv):
-    args = [a for a in argv if not a.startswith("--")]
-    if len(args) != 1:
-        print(__doc__)
-        return 2
-    path = Path(args[0])
-    evidence_path = path / "evidence.json" if path.is_dir() else path
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("path", type=Path)
+    parser.add_argument("--window", type=int, help="activity window in days")
+    args = parser.parse_args(argv)
+    evidence_path = args.path / "evidence.json" if args.path.is_dir() else args.path
     if not evidence_path.exists():
         print(f"error: {evidence_path} not found")
         return 1
 
     evidence = json.loads(evidence_path.read_text())
 
-    window_days = None
-    for arg in argv:
-        if arg.startswith("--window"):
-            window_days = int(arg.split("=", 1)[1]) if "=" in arg else None
-    window_days = window_days or int(evidence.get("analysis_window_days") or 90)
+    window_days = args.window if args.window is not None else int(evidence.get("analysis_window_days") or 90)
+    if window_days <= 0:
+        parser.error("activity window must be positive")
 
     collected_at = parse_ts(evidence.get("collected_at")) or datetime.now(timezone.utc)
     activity, notes = normalize_activity(evidence, window_days, collected_at)

@@ -1,7 +1,7 @@
 {
   "name": "linkedin-company-branding",
-  "description": "Review a LinkedIn company page with the user's own logged-in browser and build an evidence-backed company branding blueprint: page scores, findings, a full page rewrite, eight generated value artifacts laddering to the company's offer, and a 60-day multi-format content plan (text, carousel, recording briefs) sequenced up the buyer-awareness ladder.",
-  "version": "0.1.0",
+  "description": "Audit a LinkedIn company page against an ICP using available Audienti or connected readers. Score the page, analyze page activity and employee amplification, rewrite taglines, About and CTAs, and design three buyer resources. A full company branding kit adds four flagships and a 60-day multi-voice, seven-format plan.",
+  "version": "0.2.0",
   "author": {
     "name": "William Flanagan",
     "email": "wflanagan@audienti.com"

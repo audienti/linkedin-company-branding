@@ -1,5 +1,10 @@
 # Changelog
 
+## 0.2.0 — 2026-12-07
+
+- Added a complete URL-and-ICP audit, three buyer-resource concepts, the V10 commercial activity analysis and copy production guidance.
+- Added Audienti and connected-reader collection, with source coverage and an audit-only output contract. Full branding kits retain their established assets and calendars.
+
 ## 0.1.0 - 2026-06-10
 
 Initial release — the corporate sibling of `linkedin-personal-branding`,
